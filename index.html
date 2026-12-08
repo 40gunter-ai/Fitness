@@ -81,8 +81,9 @@ details ol,details ul{margin:6px 0 6px 18px;padding:0;font-size:13.5px;line-heig
 .xcard .exImg,.xcard .noImg{max-width:none;margin:0}
 .zoom{position:fixed;inset:0;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;padding:14px;z-index:60}
 .zoom img{max-width:100%;max-height:90vh;border-radius:14px;background:#fff}
-.wtabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 6px}
-.wtabs button{flex:1;min-width:70px}
+.wtabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0 6px}
+.wtabs button{min-width:0;white-space:normal;line-height:1.15;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.wtabs button small{font-size:12px;font-weight:500;opacity:.85}
 .stabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:6px 0 10px}
 .stabs button{white-space:normal;line-height:1.2;padding:9px 6px;font-size:14px}
 .stabs button.isdone:not(.active){border-color:#27b6a0;color:#a7f3df}
@@ -90,6 +91,10 @@ details ol,details ul{margin:6px 0 6px 18px;padding:0;font-size:13.5px;line-heig
 @media (max-width:430px){.stabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .swap{background:#0f2231;border:1px solid #42667a;border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:6px}
 .undo{border-color:#eebd6c;color:#ffe2a3}
+.fields>label{min-width:0}
+input[type=date]{-webkit-appearance:none;appearance:none;min-width:0;max-width:100%;display:block;min-height:44px;text-align:left}
+input[type=date]::-webkit-date-and-time-value{text-align:left}
+#program .fields{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 footer{padding:18px 0;color:#b4c5cf;font-size:12.5px}
 @media (max-width:430px){.wrap{padding:10px}.panel,.ex{padding:11px}.fields{gap:5px}.step button{width:28px;flex-basis:28px}.grid{grid-template-columns:1fr}}
 </style>
@@ -446,7 +451,7 @@ function renderProgram(){
   else if(!nx)L.append(el('p','status','🎉 Alle 12 krachttrainingen zijn gedaan! Maak een nieuw programma met (iets) hogere gewichten.'));
   // weekknoppen
   const wt=el('div','wtabs');wt.setAttribute('role','tablist');wt.setAttribute('aria-label','Week kiezen');
-  P.weeks.forEach(w=>{const k=w.sessions.filter(s=>s.done).length;const b=el('button',w.w===pWeek?'active':'', 'Week '+w.w+(k===3?' ✓':' · '+k+'/3'));b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-selected',String(w.w===pWeek));
+  P.weeks.forEach(w=>{const k=w.sessions.filter(s=>s.done).length;const b=el('button',w.w===pWeek?'active':'');b.append(el('span','','Week '+w.w),el('small','',k===3?'✓ klaar':k+'/3'));b.setAttribute('aria-label','Week '+w.w+', '+k+' van 3 trainingen gedaan');b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-selected',String(w.w===pWeek));
     b.addEventListener('click',()=>{pWeek=w.w;const s=w.sessions.find(s=>!s.done);pSel=s?s.day:'A';renderProgram();});wt.append(b);});
   L.append(wt);
   const W=P.weeks[pWeek-1];

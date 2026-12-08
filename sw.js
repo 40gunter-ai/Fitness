@@ -1,5 +1,5 @@
 // Verhoog dit nummer bij elke update (fitness-v1 -> fitness-v2 ...)
-const CACHE_NAME = 'fitness-v1';
+const CACHE_NAME = 'fitness-v2';
 const FILES = [
   './',
   './index.html',
